@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>People | D.P</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="D.P People home">
+          <span class="brand-mark">D.P</span>
+          <span class="brand-name">D.P<small>People workspace</small></span>
+        </a>
+        <div class="side-label">WORKSPACE</div>
+        <a class="nav-link active" href="/" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          People
+          <span class="nav-count" id="sidebar-count">0</span>
+        </a>
+        <div class="sidebar-bottom">
+          <span class="online-dot"></span>
+          <span>API connection</span>
+          <span class="connection-label" id="connection-status">checking</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs">Workspace <span>/</span> People</div>
+          <a class="api-link" href="/health" target="_blank" rel="noreferrer">API status <span aria-hidden="true">↗</span></a>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow">DIRECTORY</div>
+            <h1>People</h1>
+            <p class="page-description">Manage user records in one place.</p>
+          </div>
+          <button class="button button-primary" id="add-user-button" type="button">
+            <span aria-hidden="true">＋</span> Add person
+          </button>
+        </section>
+
+        <section class="stats-grid" aria-label="Directory summary">
+          <article class="stat-card">
+            <div class="stat-icon people-icon" aria-hidden="true">♙</div>
+            <div><div class="stat-label">Total people</div><div class="stat-number" id="total-count">—</div></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon admin-icon" aria-hidden="true">✦</div>
+            <div><div class="stat-label">Administrators</div><div class="stat-number" id="admin-count">—</div></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon recent-icon" aria-hidden="true">◷</div>
+            <div><div class="stat-label">Recently added</div><div class="stat-number" id="recent-count">—</div></div>
+          </article>
+        </section>
+
+        <section class="directory-card">
+          <div class="directory-toolbar">
+            <div>
+              <h2>All people <span class="table-count" id="table-count">0</span></h2>
+              <p>Browse and manage your user records.</p>
+            </div>
+            <label class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <span class="sr-only">Search people</span>
+              <input id="search-input" type="search" placeholder="Search people..." autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">PERSON</th>
+                  <th scope="col">AGE</th>
+                  <th scope="col">ROLE</th>
+                  <th scope="col">ADDED</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state" hidden>
+              <div class="empty-icon" aria-hidden="true">♙</div>
+              <h3 id="empty-title">No people yet</h3>
+              <p id="empty-description">Add your first person to get started.</p>
+              <button class="button button-secondary" id="empty-add-button" type="button">Add a person</button>
+            </div>
+          </div>
+          <div class="table-footer"><span id="results-label">Showing 0 people</span><button class="text-button" id="refresh-button" type="button">↻ Refresh</button></div>
+        </section>
+        <footer class="footer">D.P <span>·</span> People workspace</footer>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog class="user-dialog" id="user-dialog" aria-labelledby="dialog-title">
+      <form id="user-form" novalidate>
+        <div class="dialog-heading">
+          <div>
+            <div class="eyebrow" id="dialog-eyebrow">NEW RECORD</div>
+            <h2 id="dialog-title">Add a person</h2>
+            <p id="dialog-subtitle">Create a new user record.</p>
+          </div>
+          <button class="icon-button close-dialog" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <div class="form-grid">
+          <label class="field field-wide">Name <span class="optional">optional</span><input name="name" type="text" placeholder="e.g. Alex Morgan"></label>
+          <label class="field field-wide">Email <span class="optional">optional</span><input name="email" type="text" placeholder="alex@example.com"></label>
+          <label class="field">Age <span class="optional">optional</span><input name="age" type="text" inputmode="numeric" placeholder="e.g. 28"></label>
+          <label class="field">Role <span class="optional">optional</span><input name="role" type="text" placeholder="USER"></label>
+          <label class="field field-wide" id="password-field">Password <span class="optional">optional</span><input name="password" type="password" autocomplete="new-password" placeholder="Password is stored securely"></label>
+          <label class="field field-wide">Additional properties <span class="optional">JSON</span><textarea name="extra" rows="4" spellcheck="false" placeholder='{"department": "Design"}'></textarea><span class="field-hint">Optional JSON fields for any additional user data.</span></label>
+        </div>
+        <div class="form-error" id="form-error" role="alert" hidden></div>
+        <div class="dialog-actions">
+          <button class="button button-secondary close-dialog" type="button">Cancel</button>
+          <button class="button button-primary" id="save-user-button" type="submit">Create person</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
