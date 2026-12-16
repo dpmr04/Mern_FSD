@@ -14,8 +14,8 @@ The server stores sessions in an httpOnly, same-site strict cookie. Requests sta
 
 ## Deploy
 
-- Deploy `server` to Render with root directory `05-MERN-REQUEST-WORKFLOW-EXERCISE/server`, build command `npm install`, and start command `npm start`. Set `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=1d`, and `NODE_ENV=production`.
+- Deploy `server` to Render with root directory `Exercises/Exercise 5/server`, build command `npm install`, and start command `npm start`. Set `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=1d`, and `NODE_ENV=production`.
 - Replace `YOUR-BACKEND.onrender.com` in `client/vercel.json` with the deployed Render URL.
-- Deploy `client` to Vercel with root directory `05-MERN-REQUEST-WORKFLOW-EXERCISE/client`, build command `npm run build`, and output directory `dist`.
+- Deploy `client` to Vercel with root directory `Exercises/Exercise 5/client`, build command `npm run build`, and output directory `dist`.
 
 Never commit `.env`, MongoDB credentials, or production secrets.
