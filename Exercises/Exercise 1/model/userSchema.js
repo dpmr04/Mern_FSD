@@ -1,16 +1,34 @@
 const mongoose = require('mongoose');
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const userSchema = new mongoose.Schema(
   {
-    name: mongoose.Schema.Types.Mixed,
-    email: mongoose.Schema.Types.Mixed,
+    name: {
+      type: String,
+      required: [true, 'Name is required'],
+      trim: true,
+    },
+    email: {
+      type: String,
+      required: [true, 'Email is required'],
+      trim: true,
+      lowercase: true,
+      unique: true,
+      match: [emailPattern, 'Email must be a valid email address'],
+    },
     password: {
-      type: mongoose.Schema.Types.Mixed,
+      type: String,
+      required: [true, 'Password is required'],
       select: false,
     },
-    age: mongoose.Schema.Types.Mixed,
+    age: {
+      type: Number,
+      min: [18, 'Age must be 18 or above'],
+    },
     role: {
-      type: mongoose.Schema.Types.Mixed,
+      type: String,
+      enum: ['USER', 'ADMIN'],
       default: 'USER',
     },
   },

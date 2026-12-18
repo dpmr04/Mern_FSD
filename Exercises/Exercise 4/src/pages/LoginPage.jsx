@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../context/AuthContext'
 import { validateEmail } from '../utils/validators'
@@ -11,13 +11,13 @@ export default function LoginPage() {
   const [fieldErrors, setFieldErrors] = useState({})
   const [message, setMessage] = useState(() => {
     const stored = window.sessionStorage.getItem('authMessage')
-    if (stored) {
-      window.sessionStorage.removeItem('authMessage')
-      return stored
-    }
-    return location.state?.success || ''
+    return stored || location.state?.success || ''
   })
   const [waiting, setWaiting] = useState(false)
+
+  useEffect(() => {
+    window.sessionStorage.removeItem('authMessage')
+  }, [])
 
   const update = ({ target: { name, value } }) =>
     setValues((current) => ({ ...current, [name]: value }))
